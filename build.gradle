@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+}
+
+apply plugin: 'io.spring.dependency-management'
+
+
+group = "ru.mioasis"
+version = "0.0.1"
+
+java {
+    sourceCompatibility = '21'
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+    // Spring Boot
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    // Apache POI для DOCX
+    implementation("org.apache.poi:poi-ooxml:5.4.0")
+
+    // JSON
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+
+    // Markdown parsing (с поддержкой GFM-таблиц, зачёркивания, автолинков)
+    implementation("org.commonmark:commonmark:0.22.0")
+    implementation("org.commonmark:commonmark-ext-gfm-tables:0.22.0")
+    implementation("org.commonmark:commonmark-ext-gfm-strikethrough:0.22.0")
+    implementation("org.commonmark:commonmark-ext-autolink:0.22.0")
+
+    // HTML parsing
+    implementation("org.jsoup:jsoup:1.18.1")
+
+    // Jinjava template engine
+    implementation("com.hubspot.jinjava:jinjava:2.8.1")
+
+    // Swagger/OpenAPI Documentation (SpringDoc)
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0")
+
+    // Lombok
+    compileOnly("org.projectlombok:lombok")
+    annotationProcessor("org.projectlombok:lombok")
+
+    // Test
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
